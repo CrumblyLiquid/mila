@@ -1,0 +1,69 @@
+program example1;
+
+var global: integer;
+
+function someFunction() : integer;
+begin
+    exit 40;
+end;
+
+procedure someProcedure(local: integer);
+begin
+    write('Local: ');
+    writeln(local);
+    global := 10 + local;
+    write('Global in someFunction: ');
+    writeln(global);
+
+    exit;
+    writeln('This will not be written');
+end;
+
+var from_console: real;
+begin
+    global := 1 * 1 + 0;
+    someProcedure(3.0);
+    write('Global in main: ');
+    writeln(global);
+    write('Result from someFunction(): ');
+    writeln(someFunction());
+
+    var bases: integer;
+    begin
+        bases := &10;
+        writeln(bases);
+        bases := $10;
+        writeln(bases);
+
+        if bases = 16 then
+            writeln('Yeah!');
+    end;
+
+    var arr : array [-1 .. 1] of integer;
+        i : integer;
+    begin
+        arr[-1] := -1;
+        arr[0] := 0;
+        arr[1] := 1;
+
+        for i := -1 to 1 do
+            writeln(arr[i]);
+
+        for i := 1 downto -1 do begin
+            write('rev: ');
+            writeln(arr[i]);
+        end
+    end;
+
+    while 1 do
+    begin
+        writeln('Loop runs!');
+        break;
+    end;
+
+    write('Enter a real number: ');
+    readln(from_console);
+    writeln(from_console);
+end.
+
+// vi: ft=pascal

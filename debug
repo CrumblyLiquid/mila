@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+PROGRAM="$(ls -t1 target/debug/deps | grep '^mila-' | grep -v '.d$' | head -n 1)"
+
+gdb "target/debug/deps/$PROGRAM"

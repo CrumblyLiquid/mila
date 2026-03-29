@@ -1,0 +1,31 @@
+program exmaple2;
+
+function fun1(n: integer): integer; forward;
+function fun2(n: integer): integer;
+begin
+    exit fun1(n - 1);
+end;
+
+function fun1(n: integer): integer;
+begin
+    if (n mod 4) = 0 then
+        exit n;
+
+    fun1 := fun2(n);
+end;
+
+begin
+    writeln(fun1(11));
+end.
+
+// vi: ft=pascal
+
+Plán:
+    - 1. test script otestuje všechny samply - DONE
+    - 2. předně deklarované rutiny - DONE
+    - 3. support not pro různé typy - DONE
+    - 4. konstantní hodnoty - zakázat modifikování - DONE
+    - 5. modifikovat parser pro vnořené bloky - DONE
+    - 6. korektní parsování asociativity operátorů - DONE
+    - 7. implicitní přetypování - (SNAD) DONE
+    - 8. vyřešit todos - DONE

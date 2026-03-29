@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -o errexit -o pipefail -o noclobber -o nounset
+
+DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
+
+INPUT=$(realpath "$1");
+OUTPUT=$(realpath "$2");
+OUTPUT_BASENAME="${OUTPUT%%.*}"
+
+# Compile the Mila program into LLVM IR
+"${DIR}/build/mila" compile --input "$INPUT" > "$OUTPUT_BASENAME.ir" &&
+# Compile the emitted IR
+llc "$OUTPUT_BASENAME.ir" -o "$OUTPUT_BASENAME.s" -relocation-model=pic &&
+# Compile standard library functions and combine them
+# to produce the final executable
+clang "$OUTPUT_BASENAME.s" "${DIR}/src/fce.c" -o "$OUTPUT"

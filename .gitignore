@@ -1,0 +1,19 @@
+build
+samples/*
+!samples/*.mila
+
+
+# Added by cargo
+
+/target
+
+# Nix stuff
+/result
+
+# Ide stuff
+/.idea
+
+*.ll
+*.ir
+*.s
+*.out
